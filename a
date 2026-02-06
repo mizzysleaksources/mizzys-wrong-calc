@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculator</title>
+  <style>
+    body {
+      background: #0f0f0f;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .calc {
+      background: #1c1c1c;
+      padding: 20px;
+      border-radius: 12px;
+      width: 260px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+    }
+
+    input {
+      width: 100%;
+      height: 50px;
+      font-size: 22px;
+      text-align: right;
+      margin-bottom: 10px;
+      padding-right: 10px;
+      border: none;
+      border-radius: 6px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      height: 45px;
+      font-size: 18px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #333;
+      color: white;
+    }
+
+    button:hover {
+      background: #444;
+    }
+
+    .equals {
+      background: #ff3b3b;
+    }
+
+    .equals:hover {
+      background: #ff5c5c;
+    }
+  </style>
+</head>
+<body>
+
+<div class="calc">
+  <input id="display" readonly>
+
+  <div class="buttons">
+    <button onclick="add('7')">7</button>
+    <button onclick="add('8')">8</button>
+    <button onclick="add('9')">9</button>
+    <button onclick="add('+')">+</button>
+
+    <button onclick="add('4')">4</button>
+    <button onclick="add('5')">5</button>
+    <button onclick="add('6')">6</button>
+    <button onclick="add('-')">-</button>
+
+    <button onclick="add('1')">1</button>
+    <button onclick="add('2')">2</button>
+    <button onclick="add('3')">3</button>
+    <button onclick="add('*')">*</button>
+
+    <button onclick="clearDisplay()">C</button>
+    <button onclick="add('0')">0</button>
+    <button class="equals" onclick="calculate()">=</button>
+    <button onclick="add('/')">/</button>
+  </div>
+</div>
+
+<script>
+  const display = document.getElementById("display");
+
+  function add(value) {
+    display.value += value;
+  }
+
+  function clearDisplay() {
+    display.value = "";
+  }
+
+  function calculate() {
+    let expr = display.value;
+
+    // Extract numbers (VERY WRONG ON PURPOSE)
+    let numbers = expr.match(/\d+/g);
+
+    if (!numbers || numbers.length < 2) {
+      display.value = "???";
+      return;
+    }
+
+    // Troll logic: just glue numbers together
+    let fakeResult = numbers.join("");
+
+    display.value = fakeResult;
+  }
+</script>
+
+</body>
+</html>
